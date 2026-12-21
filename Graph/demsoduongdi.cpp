@@ -8,35 +8,39 @@ using namespace std;
 int countPaths(vector<vector<int>> adj,int n,int a,int b)
 {
     int count=0;
-    vector<int> visited(n,0);
+    vector<int> visited (n,0); 
     vector<int> st;
-    vector<int> next;
+    vector<int> nextIDX;
     st.push_back(a);
+    visited[a]=1;
+    nextIDX.push_back(0);
     while(!st.empty())
     {
         int u=st.back();
-        st.pop_back();
-        if(!visited[u])
+        int i=nextIDX.back();
+        if(i==int(adj[u].size()))
         {
-            visited[u]=1;
-            for(int v: adj[u])
+            visited[u]=0;
+            st.pop_back();
+            nextIDX.pop_back();
+        }
+        else if(i<int(adj[u].size()))
+        {
+            nextIDX.back()++;
+            int v=adj[u][i];
+            if(v==b) count++;
+            else
             {
-                
                 if(!visited[v])
                 {
-                    if(v==b)
-                    {
-                        count++;
-                    }
-                    else  
-                        st.push_back(v);
+                    visited[v]=1;
+                    st.push_back(v);
+                    nextIDX.push_back(0);
                 }
             }
-            
         }
-
     }
-    return count++;
+    return count;
 
 }
 
