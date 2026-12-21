@@ -4,14 +4,14 @@ using namespace std;
 #include<queue>
 #include<algorithm>
 
-void solve(int m, vector<vector<int>> adj, int s)
+void solve(int m, vector<vector<int>> adj)
 {
     vector<int> visited (m, 0);
     queue <int> q;
     vector<int> kq;
 
-    q.push(s);
-    visited[s]=1;
+    q.push(0);
+    visited[0]=1;
     while(!q.empty())
     {
         int u=q.front();
@@ -29,10 +29,12 @@ void solve(int m, vector<vector<int>> adj, int s)
     }
     if(!kq.empty())
     {
-        sort(kq.begin(),kq.end());
-        for(int i: kq)
+        for(int i=1; i<m; i++)
         {
-            cout<<i<<" ";
+            if(visited[i])
+            {
+                cout<<i<<" ";
+            }
         }
     }
     else
@@ -55,5 +57,5 @@ int main()
         adj[u].push_back(v);
         adj[v].push_back(u);
     }
-    solve(m, adj, 0);
+    solve(m, adj);
 }
